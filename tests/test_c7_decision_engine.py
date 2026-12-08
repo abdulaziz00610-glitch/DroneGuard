@@ -526,6 +526,63 @@ class TestRules(unittest.TestCase):
             "compliant",
         )
 
+    def test_operating_time_disarm_at_2100_is_violation(self):
+        observations = {
+            "armed_start_utc": "2026-12-08T17:00:00Z",
+            "armed_end_utc": "2026-12-08T18:00:00Z",
+            "independent_time_verified": True,
+        }
+
+        result = self.run_rule("operating_time", observations)
+
+        self.assertEqual(result["outcome"], "violation")
+
+    def test_overnight_evening_interval_is_compliant(self):
+        policy = {
+            "rules": dict(
+                self.policy["rules"],
+                operating_time={
+                    "window_start_local": "22:00",
+                    "window_end_local": "02:00",
+                    "timezone": "Asia/Riyadh",
+                    "applies_to": "armed_period",
+                },
+            )
+        }
+
+        observations = {
+            "armed_start_utc": "2026-12-08T19:15:00Z",
+            "armed_end_utc": "2026-12-08T19:45:00Z",
+            "independent_time_verified": True,
+        }
+
+        result = self.run_rule("operating_time", observations, policy)
+
+        self.assertEqual(result["outcome"], "compliant")
+
+    def test_overnight_after_midnight_interval_is_compliant(self):
+        policy = {
+            "rules": dict(
+                self.policy["rules"],
+                operating_time={
+                    "window_start_local": "22:00",
+                    "window_end_local": "02:00",
+                    "timezone": "Asia/Riyadh",
+                    "applies_to": "armed_period",
+                },
+            )
+        }
+
+        observations = {
+            "armed_start_utc": "2026-12-08T21:30:00Z",
+            "armed_end_utc": "2026-12-08T22:00:00Z",
+            "independent_time_verified": True,
+        }
+
+        result = self.run_rule("operating_time", observations, policy)
+
+        self.assertEqual(result["outcome"], "compliant")
+
     def test_operating_time_compliant_with_independent_clock(self):
         observations = {
             "armed_start_utc": "2026-12-08T15:00:00Z",

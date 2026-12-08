@@ -406,24 +406,45 @@ def _evaluate_operating_time(policy, obs):
         ]
 
     start_time = start.timetz().replace(tzinfo=None)
-    end_time = end.timetz().replace(tzinfo=None)
 
     if window_start < window_end:
-        inside = (
-            start.date() == end.date()
-            and start_time >= window_start
-            and end_time <= window_end
+        window_start_dt = datetime.combine(
+            start.date(), window_start, tzinfo=start.tzinfo
         )
+        window_end_dt = datetime.combine(
+            start.date(), window_end, tzinfo=start.tzinfo
+        )
+
+        inside = (
+            start >= window_start_dt
+            and end < window_end_dt
+        )
+
     else:
-        # Overnight window: supports endpoints within the same window.
-        inside = (
-            start_time >= window_start
-            and end.date() in (
-                start.date(),
-                start.date() + timedelta(days=1),
+        # Overnight window, for example 22:00 to 02:00.
+        if start_time >= window_start:
+            window_date = start.date()
+        elif start_time < window_end:
+            window_date = start.date() - timedelta(days=1)
+        else:
+            window_date = None
+
+        if window_date is None:
+            inside = False
+        else:
+            window_start_dt = datetime.combine(
+                window_date, window_start, tzinfo=start.tzinfo
             )
-            and end_time <= window_end
-        )
+            window_end_dt = datetime.combine(
+                window_date + timedelta(days=1),
+                window_end,
+                tzinfo=start.tzinfo,
+            )
+
+            inside = (
+                start >= window_start_dt
+                and end < window_end_dt
+            )
 
     if not inside:
         return "violation", [
