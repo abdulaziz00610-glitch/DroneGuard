@@ -1,0 +1,46 @@
+=== H06 NTP Synchronization Evidence ===
+Capture UTC:
+2026-12-08T08:04:36+00:00
+
+=== NTP Status ===
+               Local time: Tue 2026-12-08 11:04:36 +03
+           Universal time: Tue 2026-12-08 08:04:36 UTC
+                 RTC time: Tue 2026-12-08 08:04:36
+                Time zone: Asia/Riyadh (+03, +0300)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+=== NTP Server and Measurements ===
+       Server: 91.189.91.157 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 84A36001
+    Precision: 1us (-24)
+Root distance: 23.238ms (max: 5s)
+       Offset: -118.480ms
+        Delay: 191.496ms
+       Jitter: 206.586ms
+ Packet count: 9
+    Frequency: +11.343ppm
+
+=== Time Synchronization Service ===
+● systemd-timesyncd.service - Network Time Synchronization
+     Loaded: loaded (/usr/lib/systemd/system/systemd-timesyncd.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/systemd-timesyncd.service.d
+             └─wsl.conf
+     Active: active (running) since Tue 2026-12-08 10:57:23 +03; 7min ago
+       Docs: man:systemd-timesyncd.service(8)
+   Main PID: 140 (systemd-timesyn)
+     Status: "Contacted time server 91.189.91.157:123 (ntp.ubuntu.com)."
+      Tasks: 2 (limit: 9435)
+     Memory: 1.4M ()
+     CGroup: /system.slice/systemd-timesyncd.service
+             └─140 /usr/lib/systemd/systemd-timesyncd
+
+Dec 08 10:57:23 laptop systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 08 10:57:23 laptop systemd[1]: Started systemd-timesyncd.service - Network Time Synchronization.
+Dec 08 10:57:23 laptop systemd-timesyncd[140]: Contacted time server 91.189.91.157:123 (ntp.ubuntu.com).
+Dec 08 10:57:23 laptop systemd-timesyncd[140]: Initial clock synchronization to Tue 2026-12-08 10:57:23.544172 +03.

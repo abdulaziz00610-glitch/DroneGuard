@@ -1,0 +1,140 @@
+===== SAMPLE 1 — 2026-12-09T06:12:53+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.653ms (max: 5s)
+       Offset: +588.232ms
+        Delay: 95.718ms
+       Jitter: 39.333ms
+ Packet count: 18
+    Frequency: +133.378ppm
+===== SAMPLE 2 — 2026-12-09T06:13:23+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.699ms (max: 5s)
+       Offset: +608.566ms
+        Delay: 96.583ms
+       Jitter: 15.060ms
+ Packet count: 19
+    Frequency: +41.540ppm
+===== SAMPLE 3 — 2026-12-09T06:13:54+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.730ms (max: 5s)
+       Offset: +623.302ms
+        Delay: 95.749ms
+       Jitter: 22.555ms
+ Packet count: 20
+    Frequency: -42.190ppm
+===== SAMPLE 4 — 2026-12-09T06:14:25+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.760ms (max: 5s)
+       Offset: +618.918ms
+        Delay: 94.961ms
+       Jitter: 35.456ms
+ Packet count: 21
+    Frequency: +108.818ppm
+===== SAMPLE 5 — 2026-12-09T06:14:55+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.791ms (max: 5s)
+       Offset: +651.765ms
+        Delay: 95.563ms
+       Jitter: 35.371ms
+ Packet count: 22
+    Frequency: +109.935ppm
+===== SAMPLE 6 — 2026-12-09T06:15:26+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.821ms (max: 5s)
+       Offset: +613.079ms
+        Delay: 148.207ms
+       Jitter: 31.777ms
+ Packet count: 23
+    Frequency: -19.028ppm
+===== SAMPLE 7 — 2026-12-09T06:15:57+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.867ms (max: 5s)
+       Offset: +629.195ms
+        Delay: 112.810ms
+       Jitter: 27.663ms
+ Packet count: 24
+    Frequency: +102.567ppm
+===== SAMPLE 8 — 2026-12-09T06:16:27+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.897ms (max: 5s)
+       Offset: +622.114ms
+        Delay: 142.270ms
+       Jitter: 18.114ms
+ Packet count: 25
+    Frequency: +43.239ppm
+===== SAMPLE 9 — 2026-12-09T06:16:58+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.928ms (max: 5s)
+       Offset: +658.920ms
+        Delay: 97.417ms
+       Jitter: 20.546ms
+ Packet count: 26
+    Frequency: +44.864ppm
+===== SAMPLE 10 — 2026-12-09T06:17:28+00:00 =====
+       Server: 185.125.190.57 (ntp.ubuntu.com)
+Poll interval: 32s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: 1D586304
+    Precision: 1us (-25)
+Root distance: 4.958ms (max: 5s)
+       Offset: +594.957ms
+        Delay: 264.452ms
+       Jitter: 22.110ms
+ Packet count: 27
+    Frequency: +33.812ppm

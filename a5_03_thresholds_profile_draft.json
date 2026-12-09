@@ -1,0 +1,154 @@
+{
+  "profile_id": "A5-03-PROPOSED-2026-12-08",
+  "status": "draft",
+  "created_utc": "2026-12-08",
+  "approval_required": [
+    "MQ",
+    "FZ",
+    "MJ",
+    "AH"
+  ],
+  "mission_rules": {
+    "altitude": {
+      "max_altitude_m": 120,
+      "reference": "relative_home",
+      "boundary_inclusive": true
+    },
+    "geofence": {
+      "shape": "circle",
+      "radius_m": 150,
+      "center": "home",
+      "boundary_inclusive": true
+    },
+    "operating_time": {
+      "window_start_local": "18:00",
+      "window_end_local": "21:00",
+      "timezone": "Asia/Riyadh",
+      "applies_to": "armed_period",
+      "whole_armed_interval_must_fit": true,
+      "boundary_start_inclusive": true,
+      "boundary_end_inclusive": false
+    }
+  },
+  "trust_states": {
+    "dimensions": [
+      "integrity",
+      "collection_time",
+      "temporal_coverage",
+      "measurement_quality",
+      "source_consistency"
+    ],
+    "statuses": [
+      "satisfied",
+      "failed",
+      "unknown"
+    ],
+    "unknown_is_satisfied": false,
+    "scope": [
+      "source",
+      "message_or_segment",
+      "measurement",
+      "rule",
+      "time_interval"
+    ],
+    "exclude_only_affected_evidence": true,
+    "source_consistency_requires_measurement_scope": true
+  },
+  "variants": {
+    "common": {
+      "signed_policy_verification": true,
+      "rule_evaluator": true,
+      "remote_receipt_eligibility": false
+    },
+    "B0_rule_only": {
+      "flight_evidence_integrity": false,
+      "cross_log_consistency": false,
+      "collection_time_gate": false,
+      "temporal_coverage_gate": false,
+      "measurement_quality_gate": false
+    },
+    "B1_integrity_only": {
+      "flight_evidence_integrity": true,
+      "cross_log_consistency": false,
+      "collection_time_gate": false,
+      "temporal_coverage_gate": false,
+      "measurement_quality_gate": false
+    },
+    "B2_cross_log_only": {
+      "flight_evidence_integrity": false,
+      "cross_log_consistency": true,
+      "collection_time_gate": false,
+      "temporal_coverage_gate": false,
+      "measurement_quality_gate": false,
+      "alignment_prerequisites_are_not_collection_time_gate": true
+    },
+    "B3_full": {
+      "flight_evidence_integrity": true,
+      "cross_log_consistency": true,
+      "collection_time_gate": true,
+      "temporal_coverage_gate": true,
+      "measurement_quality_gate": true
+    }
+  },
+  "aggregation": {
+    "id": "ANY_VIOLATION_ALL_COMPLIANT_V1",
+    "any_violation": "mission_violation",
+    "all_three_compliant": "mission_compliant",
+    "otherwise": "mission_inconclusive"
+  },
+  "calibration_candidates_not_final": {
+    "max_position_gap_s": 0.75,
+    "max_gps_ekf_status_age_s": 3.0,
+    "moving_3d_gps_fix_type_accepted": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "bin_tlog_alignment_tolerance_ms": 150,
+    "altitude_discrepancy_m": 3,
+    "position_discrepancy_m": 5,
+    "position_jump_multiplier_of_mission_max_speed": 1.5,
+    "gps_baro_altitude_difference_m": 10,
+    "gps_baro_sustained_duration_s": 3,
+    "ekf_variance_greater_than": 0.8,
+    "ekf_variance_sustained_duration_s": 1,
+    "late_checkpoint_deadline": "checkpoint_period_plus_grace",
+    "late_checkpoint_grace_s": null,
+    "vertical_rate_limit": null,
+    "acceleration_limit": null
+  },
+  "capture_time": {
+    "proposed_source": "NTP-synchronized test-host clock; FZ approval pending",
+    "timestamp_format": "RFC3339 UTC ending in Z",
+    "policy_timezone": "Asia/Riyadh",
+    "max_clock_uncertainty_ms": null,
+    "max_clock_offset_ms": null,
+    "missing_or_untrusted_time_status": "unknown",
+    "receipt_time_is_capture_time": false,
+    "checkpoint_creation_time_is_capture_time": false,
+    "file_hash_time_is_capture_time": false,
+    "alignment_tolerance_is_clock_accuracy": false,
+    "boundary_overlap_with_uncertainty": "inconclusive"
+  },
+  "home_binding": {
+    "proposed": "Bind approved Home coordinates and altitude reference into signed policy or a separately signed policy-hash-bound Home record; bind runtime arming Home evidence to mission/run.",
+    "home_match_tolerance_m": null,
+    "verification_status": "pending MQ/FZ approval and implementation"
+  },
+  "coverage_acceptance": {
+    "minimum_supported_coverage_floor": null,
+    "maximum_paired_B0_to_B3_coverage_loss": null,
+    "derivation": "Predeclared evidence-sufficient development groups; floor is minimum group supported coverage; loss limit is maximum paired B0-to-B3 loss.",
+    "held_out_labels_access_before_raw_output_sealed": false
+  },
+  "acceptance_targets": {
+    "unsupported_conclusive_outcomes_U_on_defined_B3_cases": 0,
+    "all_reliable_controls_correct_and_supported": true,
+    "all_inconclusive_is_success": false,
+    "false_compliant_when_required_integrity_or_consistency_failed": 0,
+    "ten_timing_attempts_per_eligible_input_variant": true
+  },
+  "freeze_note": "Draft only. Do not use as a frozen thresholds_profile or for held-out scoring until development calibration and required team approvals are complete."
+}

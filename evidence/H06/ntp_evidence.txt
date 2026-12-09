@@ -1,0 +1,18 @@
+=== H06 NTP Evidence ===
+Capture time:
+2026-12-08T07:58:26+00:00
+
+=== timedatectl status ===
+               Local time: Tue 2026-12-08 10:58:27 +03
+           Universal time: Tue 2026-12-08 07:58:27 UTC
+                 RTC time: Tue 2026-12-08 07:58:27
+                Time zone: Asia/Riyadh (+03, +0300)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+=== Clock properties ===
+Timezone=Asia/Riyadh
+NTP=yes
+NTPSynchronized=yes
+TimeUSec=Tue 2026-12-08 10:58:27 +03
