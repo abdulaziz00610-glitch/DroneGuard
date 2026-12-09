@@ -446,19 +446,19 @@ def _evaluate_operating_time(policy, obs):
                 and end < window_end_dt
             )
 
-    if not inside:
-        return "violation", [
-            _reason(
-                "OPERATING_TIME_WINDOW_EXCEEDED",
-                "Armed period is not wholly within the approved window.",
-            )
-        ]
-
     if obs.get("independent_time_verified") is not True:
         return "inconclusive", [
             _reason(
                 "INDEPENDENT_TIME_UNVERIFIED",
                 "Independent time verification is required.",
+            )
+        ]
+
+    if not inside:
+        return "violation", [
+            _reason(
+                "OPERATING_TIME_WINDOW_EXCEEDED",
+                "Armed period is not wholly within the approved window.",
             )
         ]
 

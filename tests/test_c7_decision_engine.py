@@ -684,6 +684,39 @@ class TestRules(unittest.TestCase):
         )
 
 
+    def test_operating_time_unverified_outside_window_is_inconclusive(self):
+        observations = {
+            "armed_start_utc": "2026-12-08T18:05:00Z",
+            "armed_end_utc": "2026-12-08T18:10:00Z",
+            "independent_time_verified": False,
+        }
+
+        result = self.run_rule("operating_time", observations)
+
+        self.assertEqual(result["outcome"], "inconclusive")
+
+    def test_operating_time_verified_outside_window_is_violation(self):
+        observations = {
+            "armed_start_utc": "2026-12-08T18:05:00Z",
+            "armed_end_utc": "2026-12-08T18:10:00Z",
+            "independent_time_verified": True,
+        }
+
+        result = self.run_rule("operating_time", observations)
+
+        self.assertEqual(result["outcome"], "violation")
+
+    def test_operating_time_missing_verification_outside_window_is_inconclusive(self):
+        observations = {
+            "armed_start_utc": "2026-12-08T18:05:00Z",
+            "armed_end_utc": "2026-12-08T18:10:00Z",
+        }
+
+        result = self.run_rule("operating_time", observations)
+
+        self.assertEqual(result["outcome"], "inconclusive")
+
+
 class TestAggregationAndTrustGate(unittest.TestCase):
 
     def test_violation_dominates(self):
